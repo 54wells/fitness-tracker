@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>李志的运动打卡主页</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">🏋️ 运动打卡</div>
+            <ul class="nav-menu">
+                <li><a href="#week-plan">周计划</a></li>
+                <li><a href="#videos">视频教程</a></li>
+                <li><a href="#diet">饮食建议</a></li>
+                <li><a href="#stats">统计</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Banner -->
+    <header class="banner">
+        <div class="banner-content">
+            <h1>早安，李志</h1>
+            <p class="subtitle">保持身材 · 控制尿酸 · 强化腰膝</p>
+            <div class="quick-stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="current-weight">76kg</span>
+                    <span class="stat-label">当前体重</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="bmi-value">26.3</span>
+                    <span class="stat-label">BMI</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="week-completion">0%</span>
+                    <span class="stat-label">本周完成度</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 周度运动计划 -->
+        <section id="week-plan" class="card">
+            <h2 class="section-title">📅 本周运动计划</h2>
+            <div class="week-grid">
+                <!-- 周一 -->
+                <div class="day-card" data-day="1">
+                    <div class="day-header">
+                        <h3>周一</h3>
+                        <span class="intensity-tag low">低强度</span>
+                    </div>
+                    <p class="day-focus">上肢力量 + 核心</p>
+                    <ul class="exercise-list">
+                        <li>
+                            <span class="exercise-name">哑铃推举</span>
+                            <span class="exercise-detail">3 组×12 次</span>
+                        </li>
+                        <li>
+                            <span class="exercise-name">哑铃划船</span>
+                            <span class="exercise-detail">3 组×12 次</span>
+                        </li>
+                        <li>
+                            <span class="exercise-name">平板支撑</span>
+                            <span class="exercise-detail">3 组×45 秒</span>
+                        </li>
+                    </ul>
+                    <button class="checkin-btn" onclick="toggleCheckin(this)">✅ 打卡</button>
+                </div>
+
+                <!-- 周二 -->
+                <div class="day-card" data-day="2">
+                    <div class="day-header">
+                        <h3>周二</h3>
+                        <span class="intensity-tag medium">中强度</span>
+                    </div>
+                    <p class="day-focus">爬楼机有氧</p>
+                    <ul class="exercise-list">
+                        <li>
+                            <span class="exercise-name">爬楼机</span>
+                            <span class="exercise-detail">20 分钟</span>
+                        </li>
+                        <li>
+                            <span class="exercise-name">慢速登山</span>
+                            <span class="exercise-detail">10 分钟</span>
+                        </li>
+                    </ul>
+                    <button class="checkin-btn" onclick="toggleCheckin(this)">✅ 打卡</button>
+                </div>
+
+                <!-- 周三 -->
+                <div class="day-card" data-day="3">
+                    <div class="day-header">
+                        <h3>周三</h3>
+                        <span class="intensity-tag recovery">恢复日</span>
+                    </div>
+                    <p class="day-focus">柔韧性与拉伸</p>
+                    <ul class="exercise-list">
+                        <li>
+                            <span class="exercise-name">全身拉伸</span>
+                            <span class="exercise-detail">15 分钟</span>
+                        </li>
+                        <li>
+                            <span class="exercise-name">瑜伽基础</span>
+                            <span class="exercise-detail">15 分钟</span>
+                        </li>
+                    </ul>
+                    <button class="checkin-btn" onclick="toggleCheckin(this)">✅ 打卡</button>
+                </div>
+
+                <!-- 周四 -->
+                <div class="day-card" data-day="4">
+                    <div class="day-header">
+                        <h3>周四</h3>
+                        <span class="intensity-tag medium">中强度</span>
+                    </div>
+                    <p class="day-focus">下肢与膝盖强化</p>
+                    <ul class="exercise-list">
+                        <li>
+                            <span class="exercise-name">靠墙静蹲</span>
+                            <span class="exercise-detail">3 组×60 秒</span>
+                        </li>
+                        <li>
+                            <span class="exercise-name">直腿抬高</span>
+                            <span class="exercise-detail">3 组×15 次</span>
+                        </li>
+                        <li>
+                            <span class="exercise-name">臀桥</span>
+                            <span class="exercise-detail">3 组×15 次</span>
+                        </li>
+                    </ul>
+                    <button class="checkin-btn" onclick="toggleCheckin(this)">✅ 打卡</button>
+                </div>
+
+                <!-- 周五 -->
+                <div class="day-card" data-day="5">
+                    <div class="day-header">
+                        <h3>周五</h3>
+                        <span class="intensity-tag low">低强度</span>
+                    </div>
+                    <p class="day-focus">攀爬架训练</p>
+                    <ul class="exercise-list">
+                        <li>
+                            <span class="exercise-name">悬垂挂臂</span>
+                            <span class="exercise-detail">3 组×30 秒</span>
+                        </li>
+                        <li>
+                            <span class="exercise-name">辅助引体</span>
+                            <span class="exercise-detail">3 组×8 次</span>
+                        </li>
+                        <li>
+                            <span class="exercise-name">核心悬挂</span>
+                            <span class="exercise-detail">3 组×20 秒</span>
+                        </li>
+                    </ul>
+                    <button class="checkin-btn" onclick="toggleCheckin(this)">✅ 打卡</button>
+                </div>
+
+                <!-- 周六 -->
+                <div class="day-card" data-day="6">
+                    <div class="day-header">
+                        <h3>周六</h3>
+                        <span class="intensity-tag high">高强度</span>
+                    </div>
+                    <p class="day-focus">综合体能</p>
+                    <ul class="exercise-list">
+                        <li>
+                            <span class="exercise-name">爬楼机间歇</span>
+                            <span class="exercise-detail">25 分钟</span>
+                        </li>
+                        <li>
+                            <span class="exercise-name">哑铃复合动作</span>
+                            <span class="exercise-detail">15 分钟</span>
+                        </li>
+                    </ul>
+                    <button class="checkin-btn" onclick="toggleCheckin(this)">✅ 打卡</button>
+                </div>
+
+                <!-- 周日 -->
+                <div class="day-card" data-day="0">
+                    <div class="day-header">
+                        <h3>周日</h3>
+                        <span class="intensity-tag rest">休息日</span>
+                    </div>
+                    <p class="day-focus">完全休息</p>
+                    <ul class="exercise-list">
+                        <li>
+                            <span class="exercise-name">散步放松</span>
+                            <span class="exercise-detail">随意</span>
+                        </li>
+                        <li>
+                            <span class="exercise-name">泡沫轴放松</span>
+                            <span class="exercise-detail">10 分钟</span>
+                        </li>
+                    </ul>
+                    <button class="checkin-btn" onclick="toggleCheckin(this)">✅ 打卡</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 视频教程 -->
+        <section id="videos" class="card">
+            <h2 class="section-title">🎬 权威视频教程</h2>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail">💪</div>
+                    <div class="video-info">
+                        <h4>叔贵：膝盖保护指南</h4>
+                        <p class="video-desc">科学护膝动作，适合久坐人群</p>
+                        <a href="https://www.bilibili.com/video/BV1xx411c7mD" target="_blank" class="video-link">▶ 观看视频</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">🧘</div>
+                    <div class="video-info">
+                        <h4>卓叔增重：核心训练基础</h4>
+                        <p class="video-desc">零基础核心强化，保护腰椎</p>
+                        <a href="https://www.bilibili.com/video/BV1xx411c7mD" target="_blank" class="video-link">▶ 观看视频</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">🏃</div>
+                    <div class="video-info">
+                        <h4>Keep 官方：居家有氧训练</h4>
+                        <p class="video-desc">无跳跃低冲击有氧动作</p>
+                        <a href="https://www.bilibili.com/video/BV1xx411c7mD" target="_blank" class="video-link">▶ 观看视频</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">🤸</div>
+                    <div class="video-info">
+                        <h4>叔贵：腰背疼痛缓解</h4>
+                        <p class="video-desc">针对久坐腰背不适的拉伸动作</p>
+                        <a href="https://www.bilibili.com/video/BV1xx411c7mD" target="_blank" class="video-link">▶ 观看视频</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">🦵</div>
+                    <div class="video-info">
+                        <h4>卓叔增重：下肢力量入门</h4>
+                        <p class="video-desc">安全有效的腿部训练方法</p>
+                        <a href="https://www.bilibili.com/video/BV1xx411c7mD" target="_blank" class="video-link">▶ 观看视频</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">🧘‍♂️</div>
+                    <div class="video-info">
+                        <h4>Keep 官方：全身拉伸教程</h4>
+                        <p class="video-desc">运动后必做的完整拉伸流程</p>
+                        <a href="https://www.bilibili.com/video/BV1xx411c7mD" target="_blank" class="video-link">▶ 观看视频</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 饮食建议 -->
+        <section id="diet" class="card">
+            <h2 class="section-title">🥗 饮食建议（低嘌呤）</h2>
+            
+            <div class="diet-section">
+                <h3>🍲 晚餐推荐：清水火锅食材</h3>
+                
+                <div class="food-grid">
+                    <div class="food-category recommended">
+                        <h4>✅ 推荐食材（低嘌呤）</h4>
+                        <ul class="food-list">
+                            <li>白菜、生菜、油麦菜</li>
+                            <li>冬瓜、黄瓜、番茄</li>
+                            <li>土豆、山药、莲藕</li>
+                            <li>豆腐、豆干（适量）</li>
+                            <li>鸡蛋（做蛋饺）</li>
+                            <li>粉丝、宽粉</li>
+                        </ul>
+                    </div>
+
+                    <div class="food-category moderate">
+                        <h4>⚠️ 适量食用（中嘌呤）</h4>
+                        <ul class="food-list">
+                            <li>鸡肉片（少量）</li>
+                            <li>瘦猪肉片（少量）</li>
+                            <li>淡水鱼片（少量）</li>
+                            <li>虾仁（3-5 只）</li>
+                        </ul>
+                    </div>
+
+                    <div class="food-category avoid">
+                        <h4>❌ 避免食用（高嘌呤）</h4>
+                        <ul class="food-list">
+                            <li>动物内脏（肝、肾、脑）</li>
+                            <li>浓肉汤、骨头汤</li>
+                            <li>海鲜（贝类、沙丁鱼）</li>
+                            <li>啤酒、白酒</li>
+                            <li>香菇、紫菜、豆芽</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="diet-tips">
+                <h3>💡 饮食小贴士</h3>
+                <ul>
+                    <li>每日饮水量保持在 2000ml 以上，促进尿酸排泄</li>
+                    <li>晚餐时间建议在 20:30 前完成，避免过晚进食</li>
+                    <li>控制总热量摄入，配合运动减脂</li>
+                    <li>多吃碱性食物（蔬菜、水果），帮助中和尿酸</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 打卡统计 -->
+        <section id="stats" class="card">
+            <h2 class="section-title">📊 打卡统计</h2>
+            
+            <div class="stats-overview">
+                <div class="overview-item">
+                    <div class="overview-icon">📆</div>
+                    <div class="overview-content">
+                        <div class="overview-value" id="week-checkins">0/7</div>
+                        <div class="overview-label">本周打卡</div>
+                    </div>
+                </div>
+                <div class="overview-item">
+                    <div class="overview-icon">🔥</div>
+                    <div class="overview-content">
+                        <div class="overview-value" id="current-streak">0 天</div>
+                        <div class="overview-label">连续打卡</div>
+                    </div>
+                </div>
+                <div class="overview-item">
+                    <div class="overview-icon">⭐</div>
+                    <div class="overview-content">
+                        <div class="overview-value" id="completion-rate">0%</div>
+                        <div class="overview-label">目标完成度</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-section">
+                <h3>本周进度</h3>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="week-progress"></div>
+                </div>
+                <p class="progress-text"><span id="progress-percent">0</span>% 完成</p>
+            </div>
+
+            <div class="history-section">
+                <h3>最近打卡记录</h3>
+                <div id="checkin-history" class="checkin-history">
+                    <p class="empty-state">暂无打卡记录，开始你的第一次打卡吧！</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>💪 坚持锻炼，遇见更好的自己 | 为李志定制的运动打卡主页</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
